@@ -66,6 +66,24 @@ export const projects = [
     image: "/bank-dashboard.png",
   },
   {
+    title: "Werewere",
+    description:
+      "A modern web application for chat and contact management, featuring real-time communication, user authentication, and a rich frontend experience.",
+    tech: [
+      "Ruby on Rails",
+      "Vite",
+      "JavaScript",
+      "Inertia.js",
+      "Docker",
+      "Action Cable",
+      "RSpec",
+      "PostgreSQL",
+    ],
+    github: "https://github.com/biniyamNegasa/werewere",
+    demo: "https://werewere.biniyam.tech",
+    image: "/werewere.png",
+  },
+  {
     title: "Odin Memory Card",
     description:
       "A memory card game built with React and the AniList API, created as part of The Odin Project.",
@@ -345,7 +363,7 @@ export const achievements = [
   {
     icon: Atcoder,
     platform: "AtCoder",
-    stats: process.env.NEXT_PUBLIC_ATCODER_STATS || "937",
+    stats: process.env.NEXT_PUBLIC_ATCODER_STATS || "957",
     url: "https://atcoder.jp/users/biniyam",
   },
 ];

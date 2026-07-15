@@ -25,8 +25,8 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <Card className="pt-0 border border-slate-200 dark:border-slate-700 shadow-sm bg-white dark:bg-slate-800 overflow-hidden flex flex-col h-full">
-      <div className="relative h-72 w-full">
+    <Card className="pt-0 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow bg-white dark:bg-slate-800 overflow-hidden flex flex-col h-full">
+      <div className="relative h-48 w-full">
         <Image
           src={project.image || "/frieren.jpg"}
           alt={project.title}

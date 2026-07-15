@@ -7,10 +7,9 @@ import { Atcoder } from "@/components/Atcoder";
 export const sections = [
   { id: "introduction", label: "Introduction", icon: User },
   { id: "projects", label: "Projects", icon: Code2 },
-  // { id: "experience", label: "Experience", icon: Briefcase },
-  // { id: "tools", label: "Tools & Technologies", icon: Wrench },
   { id: "extras", label: "Competitive Programming", icon: Trophy },
 ];
+
 export const socialLinks = [
   { icon: FaGithub, href: "https://github.com/biniyamNegasa", label: "GitHub" },
   {
@@ -92,15 +91,6 @@ export const projects = [
     demo: "https://odin-memorycard-game.netlify.app/",
     image: "/odin-memory-card.png",
   },
-  // {
-  //   title: "Odin Shopping Cart",
-  //   description:
-  //     "A simple shopping cart web app built with React as part of The Odin Project.",
-  //   tech: ["React", "JavaScript", "CSS", "HTML", "Vite"],
-  //   github: "https://github.com/biniyamNegasa/odin-shopping-cart",
-  //   demo: "https://odin-shop-cart.netlify.app/",
-  //   image: "",
-  // },
   {
     title: "Odin Battleship",
     description:
@@ -137,96 +127,6 @@ export const projects = [
     demo: "https://biniyamnegasa.github.io/odin-homepage/",
     image: "/odin-homepage.png",
   },
-  // {
-  //   title: "Odin Admin Dashboard",
-  //   description:
-  //     "A responsive admin dashboard layout built with HTML and CSS, inspired by a design challenge from The Odin Project.",
-  //   tech: ["HTML", "CSS"],
-  //   github: "https://github.com/biniyamNegasa/odin-admin-dashboard",
-  //   demo: "https://biniyamnegasa.github.io/odin-admin-dashboard/",
-  //   image: "",
-  // },
-  // {
-  //   title: "Odin Restaurant Page",
-  //   description:
-  //     "A restaurant landing page built with JavaScript, HTML, and CSS as part of The Odin Project.",
-  //   tech: ["JavaScript", "HTML", "CSS", "Webpack"],
-  //   github: "https://github.com/biniyamNegasa/odin-restaurant-page",
-  //   demo: "https://biniyamnegasa.github.io/odin-restaurant-page/",
-  //   image: "",
-  // },
-  // {
-  //   title: "Odin Todo List",
-  //   description:
-  //     "A simple todo list app with projects, completion tracking, and local storage, built as part of The Odin Project.",
-  //   tech: ["JavaScript", "HTML", "CSS", "Webpack"],
-  //   github: "https://github.com/biniyamNegasa/odin-todo-list",
-  //   demo: "https://biniyamnegasa.github.io/odin-todo-list/",
-  //   image: "",
-  // },
-  // {
-  //   title: "Odin Search Flickr",
-  //   description:
-  //     "A web app that searches Flickr photos using the Flickr API, built as part of The Odin Project.",
-  //   tech: ["Ruby", "HTML", "JavaScript", "CSS", "Docker"],
-  //   github: "https://github.com/biniyamNegasa/odin-search-flickr",
-  //   demo: "",
-  //   image: "",
-  // },
-  // {
-  //   title: "Odin Calculator",
-  //   description:
-  //     "A simple calculator web app built with JavaScript, HTML, and CSS as part of The Odin Project.",
-  //   tech: ["JavaScript", "HTML", "CSS"],
-  //   github: "https://github.com/biniyamNegasa/odin-calculator",
-  //   demo: "https://biniyamnegasa.github.io/odin-calculator/",
-  //   image: "",
-  // },
-  // {
-  //   title: "Etch-a-Sketch",
-  //   description:
-  //     "A browser-based Etch-a-Sketch drawing app built with JavaScript, HTML, and CSS.",
-  //   tech: ["JavaScript", "HTML", "CSS"],
-  //   github: "https://github.com/biniyamNegasa/etch-a-sketch",
-  //   demo: "https://biniyamnegasa.github.io/etch-a-sketch/",
-  //   image: "",
-  // },
-  // {
-  //   title: "Odin Landing Page",
-  //   description:
-  //     "A sample landing page recreated from a design image, built with HTML and CSS as part of The Odin Project.",
-  //   tech: ["HTML", "CSS"],
-  //   github: "https://github.com/biniyamNegasa/odin-landing-page",
-  //   demo: "https://biniyamnegasa.github.io/odin-landing-page/",
-  //   image: "",
-  // },
-  // {
-  //   title: "Odin Recipes",
-  //   description:
-  //     "A simple website for displaying recipes, built with HTML and CSS as part of The Odin Project.",
-  //   tech: ["HTML", "CSS"],
-  //   github: "https://github.com/biniyamNegasa/odin-recipes",
-  //   demo: "https://biniyamnegasa.github.io/odin-recipes/",
-  //   image: "",
-  // },
-  // {
-  //   title: "Odin Sign Up Form",
-  //   description:
-  //     "A responsive sign-up form replica built with HTML and CSS as part of The Odin Project.",
-  //   tech: ["HTML", "CSS"],
-  //   github: "https://github.com/biniyamNegasa/odin-sign-up-form",
-  //   demo: "https://biniyamnegasa.github.io/odin-sign-up-form/",
-  //   image: "",
-  // },
-  // {
-  //   title: "Odin Tic Tac Toe",
-  //   description:
-  //     "A simple Tic Tac Toe game built with JavaScript, HTML, and CSS as part of The Odin Project.",
-  //   tech: ["JavaScript", "HTML", "CSS"],
-  //   github: "https://github.com/biniyamNegasa/odin-tic-tac-toe-js",
-  //   demo: "https://biniyamnegasa.github.io/odin-tic-tac-toe-js/",
-  //   image: "",
-  // },
   {
     title: "Odin Chess",
     description:
@@ -245,125 +145,28 @@ export const projects = [
     demo: "",
     image: "/odin-connect-four.png",
   },
-  // {
-  //   title: "Odin Hangman",
-  //   description:
-  //     "A terminal-based implementation of the classic Hangman word game, built with Ruby.",
-  //   tech: ["Ruby"],
-  //   github: "https://github.com/biniyamNegasa/odin-hangman",
-  //   demo: "",
-  //   image: "",
-  // },
-  // {
-  //   title: "Odin Mastermind",
-  //   description:
-  //     "A terminal-based implementation of the classic Mastermind code-breaking game, built with Ruby.",
-  //   tech: ["Ruby"],
-  //   github: "https://github.com/biniyamNegasa/odin-mastermind",
-  //   demo: "",
-  //   image: "",
-  // },
-  // {
-  //   title: "Odin Tic Tac Toe (Ruby)",
-  //   description:
-  //     "A terminal-based Tic Tac Toe game for two players, built with Ruby.",
-  //   tech: ["Ruby"],
-  //   github: "https://github.com/biniyamNegasa/odin-tic-tac-toe",
-  //   demo: "",
-  //   image: "",
-  // },
-  // {
-  //   title: "Odin Binary Search Trees",
-  //   description:
-  //     "A Ruby implementation of a binary search tree with basic operations.",
-  //   tech: ["Ruby"],
-  //   github: "https://github.com/biniyamNegasa/odin-binary_search_trees",
-  //   demo: "",
-  //   image: "",
-  // },
-  // {
-  //   title: "Odin HashMap",
-  //   description: "A Ruby implementation of a HashMap data structure.",
-  //   tech: ["Ruby"],
-  //   github: "https://github.com/biniyamNegasa/odin-HashMap",
-  //   demo: "",
-  //   image: "",
-  // },
-  // {
-  //   title: "Odin Linked Lists",
-  //   description: "A Ruby implementation of linked list data structures.",
-  //   tech: ["Ruby"],
-  //   github: "https://github.com/biniyamNegasa/odin-linked_lists",
-  //   demo: "",
-  //   image: "",
-  // },
-  // {
-  //   title: "Odin Caesar Cipher",
-  //   description:
-  //     "A Ruby script that encrypts text using the Caesar cipher technique, shifting characters by a given amount.",
-  //   tech: ["Ruby"],
-  //   github: "https://github.com/biniyamNegasa/odin-caesar-cipher",
-  //   demo: "",
-  //   image: "",
-  // },
-  // {
-  //   title: "Odin Knight's Travails",
-  //   description:
-  //     "A Ruby script that finds the shortest path for a knight on a chessboard from one square to another.",
-  //   tech: ["Ruby"],
-  //   github: "https://github.com/biniyamNegasa/odin-knights_travails",
-  //   demo: "",
-  //   image: "",
-  // },
 ];
-
-export const experiences = [
-  {
-    title: "Senior Frontend Developer",
-    company: "Tech Company Inc.",
-    period: "2022 - Present",
-    description:
-      "Led frontend development for multiple client projects, mentored junior developers, and implemented modern React patterns.",
-  },
-  {
-    title: "Full Stack Developer",
-    company: "Startup XYZ",
-    period: "2020 - 2022",
-    description:
-      "Built scalable web applications using Next.js and Node.js, collaborated with design team to implement pixel-perfect UIs.",
-  },
-];
-
-export const tools = {
-  Frontend: [
-    "React",
-    "Next.js",
-    "Vue.js",
-    "TypeScript",
-    "Tailwind CSS",
-    "shadcn/ui",
-  ],
-  Backend: ["Node.js", "Express", "Python", "Django", "PostgreSQL", "MongoDB"],
-  Tools: ["Git", "Docker", "Vercel", "AWS", "Figma", "VS Code"],
-};
 
 export const achievements = [
   {
     icon: SiLeetcode,
     platform: "LeetCode",
-    stats: process.env.NEXT_PUBLIC_LEETCODE_STATS || "1713",
+    rank: "Knight",
+    stats: process.env.NEXT_PUBLIC_LEETCODE_STATS || "1851",
     url: "https://leetcode.com/u/biniyamnegasa17/",
   },
   {
     icon: SiCodeforces,
     platform: "Codeforces",
+    rank: "Specialist",
     stats: process.env.NEXT_PUBLIC_CODEFORCES_STATS || "1554",
     url: "https://codeforces.com/profile/biniyamnegasa",
   },
   {
     icon: Atcoder,
     platform: "AtCoder",
-    stats: process.env.NEXT_PUBLIC_ATCODER_STATS || "957",
+    rank: "Green",
+    stats: process.env.NEXT_PUBLIC_ATCODER_STATS || "1116",
     url: "https://atcoder.jp/users/biniyam",
   },
 ];

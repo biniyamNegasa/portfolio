@@ -1,37 +1,40 @@
-import { ProjectCard } from "@/components/ProjectCard";
-import { SocialSidebar } from "@/components/SocialSidebar";
-import { projects } from "@/lib/data";
-import { Code2, ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { ProjectsArchive } from "@/components/ProjectsArchive";
+import { projects } from "@/lib/data";
 
-export default function Projects() {
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Complete archive of web applications, WebGL experiments, AI tools, games, and Ruby CLI projects built by Biniyam Negasa.",
+};
+
+export default function ProjectsPage() {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
-      <SocialSidebar />
-      <main className="md:mx-24">
-        <div className="mx-auto max-w-4xl px-6 py-8">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors text-sm mb-8"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to home
-          </Link>
-          <div className="flex items-center gap-3 mb-8">
-            <div className="p-2 rounded-md bg-blue-600">
-              <Code2 className="h-5 w-5 text-white" />
-            </div>
-            <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
-              Projects
-            </h1>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((project, index) => (
-              <ProjectCard key={index} project={project} />
-            ))}
-          </div>
-        </div>
-      </main>
-    </div>
+    <main
+      id="main-content"
+      className="mx-auto max-w-5xl px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-20"
+    >
+      <Link
+        href="/"
+        className="mb-8 inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" />
+        <span>Back to home</span>
+      </Link>
+
+      <div className="mb-10 max-w-[65ch] space-y-3">
+        <h1 className="font-display text-3xl font-bold leading-[1.15] tracking-[-0.03em] text-foreground sm:text-4xl">
+          Project Archive
+        </h1>
+        <p className="text-base leading-[1.6] text-muted-foreground text-pretty">
+          All {projects.length} projects across WebGL graphics, ML tooling,
+          full-stack web apps, interactive games, and Ruby CLI software.
+        </p>
+      </div>
+
+      <ProjectsArchive />
+    </main>
   );
 }

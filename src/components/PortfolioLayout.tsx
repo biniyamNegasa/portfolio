@@ -1,169 +1,143 @@
-import { Code2, Trophy, User, ExternalLink } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
-import { ProjectCard } from "@/components/ProjectCard";
-import { SocialSidebar } from "@/components/SocialSidebar";
-import { socialLinks, projects, achievements } from "@/lib/data";
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ProjectCard } from "@/components/ProjectCard";
+import { achievements, projects, socialLinks } from "@/lib/data";
 
 export function PortfolioLayout() {
+  const featuredProjects = projects.filter((p) => p.featured);
+  const leadProject = featuredProjects[0];
+  const secondaryFeatured = featuredProjects.slice(1);
+
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
-      <SocialSidebar />
+    <main id="main-content" className="mx-auto max-w-5xl px-5 sm:px-8">
+      {/* Intro / First Viewport */}
+      <section className="animate-rise pt-12 pb-12 sm:pt-16 sm:pb-16">
+        <div className="max-w-[65ch] space-y-5">
+          <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-[-0.03em] text-foreground text-balance sm:text-5xl">
+            Software engineer crafting interactive web systems, graphics, and
+            full-stack tools.
+          </h1>
 
-      <main className="md:mx-24">
-        <div className="mx-auto max-w-4xl px-6 py-8">
-          {/* Header */}
-          <div className="mb-10">
-            <div className="mb-6 flex flex-col sm:flex-row sm:items-center gap-6">
-              {/* Profile avatar — replace div with <Image> when you have a photo */}
-              <div className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-3xl font-bold flex-shrink-0 shadow-md">
-                BN
-              </div>
-              <div>
-                <Link href="/">
-                  <h1 className="text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-1">
-                    Biniyam Negasa
-                  </h1>
-                </Link>
-                <p className="text-xl text-slate-600 dark:text-slate-300">
-                  Software Engineer
-                </p>
-                {/* Social links for mobile */}
-                <div className="flex items-center md:hidden mt-4 gap-3">
-                  {socialLinks.map((link) => (
-                    <Button
-                      key={link.label}
-                      variant="outline"
-                      size="icon"
-                      asChild
-                      className="h-9 w-9 rounded-md"
-                    >
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={link.label}
-                        title={link.label}
-                      >
-                        <link.icon className="h-4 w-4" />
-                      </a>
-                    </Button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Introduction */}
-          <section id="introduction" className="mb-10 pt-6">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-2 rounded-md bg-blue-600">
-                <User className="h-5 w-5 text-white" />
-              </div>
-              <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
-                Introduction
-              </h2>
-            </div>
-            <div className="pt-6 pb-6">
-              <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-                Hi, I&apos;m a full-stack developer who enjoys turning ideas into
-                fast, accessible web experiences. I work mostly with React,
-                Next.js, TypeScript, and Ruby on Rails, and I like building
-                things that are both intuitive to use and easy to maintain.
-              </p>
-              <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-                I&apos;ve built social platforms, real-time chat apps, interactive
-                games, and dashboards — you can see some of them below. Most of
-                this work came through The Odin Project and personal side
-                projects.
-              </p>
-              <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300">
-                When I&apos;m not on the web, I spend time solving algorithmic
-                problems on Codeforces and LeetCode.
-              </p>
-            </div>
-          </section>
-
-          {/* Projects */}
-          <section id="projects" className="mb-10 pt-6">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-2 rounded-md bg-blue-600">
-                <Code2 className="h-5 w-5 text-white" />
-              </div>
-              <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
-                Projects
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {projects.slice(0, 4).map((project, index) => (
-                <ProjectCard key={index} project={project} />
-              ))}
-            </div>
-            <div className="flex justify-center mt-8">
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-400 hover:underline underline-offset-4 decoration-2 font-medium"
-              >
-                View all projects →
-              </Link>
-            </div>
-          </section>
-
-          {/* Competitive Programming */}
-          <section id="extras" className="mb-10 pt-6">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-2 rounded-md bg-blue-600">
-                <Trophy className="h-5 w-5 text-white" />
-              </div>
-              <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
-                Competitive Programming
-              </h2>
-            </div>
-            <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-              {achievements.map((achievement, index) => (
-                <Card
-                  key={index}
-                  className="border border-slate-200 dark:border-slate-700 shadow-sm bg-white dark:bg-slate-800"
-                >
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-xl text-slate-900 dark:text-white flex items-center gap-2">
-                      {achievement.platform}
-                      {<achievement.icon className="h-5 w-5 inline-block" />}
-                    </CardTitle>
-                    <CardDescription className="text-base text-slate-600 dark:text-slate-300 mt-1">
-                      {achievement.rank} · {achievement.stats}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardFooter className="pt-0">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      asChild
-                      className="hover:bg-slate-100 dark:hover:bg-slate-700"
-                    >
-                      <Link
-                        href={achievement.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <ExternalLink className="h-4 w-4 mr-2" />
-                        Profile
-                      </Link>
-                    </Button>
-                  </CardFooter>
-                </Card>
-              ))}
-            </div>
-          </section>
+          <p className="text-base leading-[1.65] text-muted-foreground text-pretty sm:text-lg">
+            I&apos;m Biniyam Negasa. I build fast, accessible applications with
+            TypeScript, React, Next.js, Ruby on Rails, and Python — ranging from
+            real-time WebGL2 sand physics and ONNX image pipelines to live chat
+            apps and social platforms. Outside of web engineering, I solve
+            algorithmic problems on LeetCode, Codeforces, and AtCoder.
+          </p>
         </div>
-      </main>
-    </div>
+
+        {/* Direct social & contact row */}
+        <ul
+          aria-label="Social and contact links"
+          className="mt-7 flex flex-wrap items-center gap-2.5"
+        >
+          {socialLinks.map((link) => (
+            <li key={link.label}>
+              <a
+                href={link.href}
+                target={link.href.startsWith("mailto:") ? undefined : "_blank"}
+                rel={
+                  link.href.startsWith("mailto:")
+                    ? undefined
+                    : "noopener noreferrer"
+                }
+                className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition-[background-color,border-color,transform] duration-150 ease-out hover:border-border-strong hover:bg-surface active:scale-[0.96]"
+              >
+                <link.icon
+                  className="size-4 text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <span>{link.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Selected Work */}
+      <section id="work" className="border-t border-border py-12 sm:py-16">
+        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.02em] text-foreground sm:text-3xl">
+            Selected Work
+          </h2>
+          <Link
+            href="/projects"
+            className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-accent-text underline-offset-4 hover:underline"
+          >
+            <span>View all {projects.length} projects</span>
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="space-y-6">
+          {leadProject && <ProjectCard project={leadProject} variant="lead" />}
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {secondaryFeatured.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Competitive Programming */}
+      <section
+        id="competitive"
+        className="border-t border-border py-12 sm:py-16"
+      >
+        <div className="mb-8 max-w-[65ch] space-y-2">
+          <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.02em] text-foreground sm:text-3xl">
+            Competitive Programming
+          </h2>
+          <p className="text-[0.9375rem] leading-[1.6] text-muted-foreground text-pretty">
+            Regular practice in algorithms, data structures, and timed contests.
+          </p>
+        </div>
+
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {achievements.map((item) => (
+            <li key={item.platform}>
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full flex-col justify-between gap-6 rounded-xl border border-border bg-card p-6 transition-[border-color,background-color,transform] duration-150 ease-out hover:border-border-strong hover:bg-surface/60 active:scale-[0.98]"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <item.icon
+                      className="size-5 shrink-0 text-foreground"
+                      aria-hidden="true"
+                    />
+                    <span className="font-display text-lg font-semibold tracking-[-0.01em] text-foreground">
+                      {item.platform}
+                    </span>
+                  </div>
+                  <ArrowUpRight
+                    className="size-4 text-muted-foreground transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <div className="font-mono text-3xl font-semibold tabular-nums tracking-[-0.02em] text-foreground">
+                    {item.stats}
+                  </div>
+                  <div className="flex items-center justify-between gap-2 text-sm text-muted-foreground">
+                    <span>{item.rank}</span>
+                    <span className="font-mono text-xs">@{item.handle}</span>
+                  </div>
+                </div>
+
+                <span className="sr-only">
+                  Open {item.platform} profile for {item.handle}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
   );
 }

@@ -75,7 +75,7 @@ export const projects: Project[] = [
       "Web Audio API",
     ],
     github: "",
-    demo: "https://bereha.vercel.app",
+    demo: "https://bereha.biniyamnegasa.com/",
     image: "/bereha.jpg",
   },
   {
@@ -89,7 +89,7 @@ export const projects: Project[] = [
       "Bilingual editorial monograph documenting nine traditional Ethiopian handmade objects — how they are crafted, how they work, and how they are used — in Amharic and English, complete with custom vector art, material filtering, and a searchable craft glossary.",
     tech: ["Astro", "TypeScript", "CSS", "i18n", "SVG"],
     github: "",
-    demo: "https://qusaqus.netlify.app",
+    demo: "https://qusaqus.biniyamnegasa.com/",
     image: "/qusaqus.png",
   },
   {

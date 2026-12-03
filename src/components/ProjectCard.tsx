@@ -37,7 +37,7 @@ export function ProjectCard({
             src={project.image}
             alt={`${project.title} interface preview`}
             fill
-            priority={isLead}
+            preload={isLead}
             className="object-cover object-top outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-hover:motion-safe:scale-[1.02]"
             sizes={
               isLead

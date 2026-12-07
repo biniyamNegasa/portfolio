@@ -79,6 +79,20 @@ export const projects: Project[] = [
     image: "/bereha.jpg",
   },
   {
+    id: "seleda",
+    title: "Seleda",
+    subtitle: "ሰሌዳ",
+    year: "2026",
+    category: "Web & Interactive",
+    featured: true,
+    description:
+      "Local-first infinite spatial thinking board where matte paper notes glide with paper-in-air physics and magnetically snap into organic clusters. Supports Markdown, Mermaid diagrams, Polaroid image cards in IndexedDB, cross-board spotlight search, procedural Web Audio foley, and offline PWA support.",
+    tech: ["React 19", "TypeScript", "Farm.js", "IndexedDB", "Web Audio API", "PWA"],
+    github: "",
+    demo: "https://seleda.biniyamnegasa.com/",
+    image: "/seleda.png",
+  },
+  {
     id: "qusaqus",
     title: "Qusaqus",
     subtitle: "ቁሳቁስ",
@@ -110,7 +124,6 @@ export const projects: Project[] = [
     title: "Werewere",
     year: "2025",
     category: "Full-Stack",
-    featured: true,
     description:
       "Real-time chat and contact management application built with Ruby on Rails, Inertia.js, and Action Cable, pairing live WebSocket messaging with a fast single-page frontend and PostgreSQL persistence.",
     tech: [

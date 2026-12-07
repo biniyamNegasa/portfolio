@@ -7,9 +7,9 @@ export function Atcoder({ className }: { className?: string }) {
       src="/atcoder.svg"
       alt=""
       aria-hidden="true"
-      width={24}
-      height={24}
-      className={cn("dark:invert", className)}
+      width={450}
+      height={381}
+      className={cn(className, "w-auto dark:invert")}
     />
   );
 }

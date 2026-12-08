@@ -88,7 +88,7 @@ export const projects: Project[] = [
     description:
       "Local-first infinite spatial thinking board where matte paper notes glide with paper-in-air physics and magnetically snap into organic clusters. Supports Markdown, Mermaid diagrams, Polaroid image cards in IndexedDB, cross-board spotlight search, procedural Web Audio foley, and offline PWA support.",
     tech: ["React 19", "TypeScript", "Farm.js", "IndexedDB", "Web Audio API", "PWA"],
-    github: "",
+    github: "https://github.com/biniyamNegasa/seleda",
     demo: "https://seleda.biniyamnegasa.com/",
     image: "/seleda.png",
   },

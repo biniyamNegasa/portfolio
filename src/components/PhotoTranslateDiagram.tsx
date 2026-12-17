@@ -1,8 +1,13 @@
-export function PhotoTranslateDiagram() {
+interface PhotoTranslateDiagramProps {
+  alt: string;
+}
+
+export function PhotoTranslateDiagram({ alt }: PhotoTranslateDiagramProps) {
   return (
     <div
       className="relative flex h-full w-full items-center justify-center bg-surface p-5"
-      aria-hidden="true"
+      role="img"
+      aria-label={alt}
     >
       <svg
         viewBox="0 0 420 220"

@@ -1,18 +1,40 @@
 "use client";
 
-import * as React from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ProjectCard } from "@/components/ProjectCard";
 import {
+  isProjectCategory,
   projectCategories,
-  projects,
+  type Project,
   type ProjectCategory,
-} from "@/lib/data";
+} from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
-export function ProjectsArchive() {
-  const [selectedCategory, setSelectedCategory] = React.useState<
-    "All" | ProjectCategory
-  >("All");
+interface ProjectsArchiveProps {
+  projects: readonly Project[];
+}
+
+export function ProjectsArchive({ projects }: ProjectsArchiveProps) {
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const rawCategory = searchParams.get("category");
+  const selectedCategory: "All" | ProjectCategory =
+    rawCategory && isProjectCategory(rawCategory) ? rawCategory : "All";
+
+  const handleSelectCategory = (category: "All" | ProjectCategory) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (category === "All") {
+      params.delete("category");
+    } else {
+      params.set("category", category);
+    }
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, {
+      scroll: false,
+    });
+  };
 
   const filteredProjects =
     selectedCategory === "All"
@@ -21,7 +43,6 @@ export function ProjectsArchive() {
 
   return (
     <div className="space-y-8">
-      {/* Category filter bar */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div
           role="group"
@@ -40,7 +61,7 @@ export function ProjectsArchive() {
                 key={category}
                 type="button"
                 aria-pressed={isSelected}
-                onClick={() => setSelectedCategory(category)}
+                onClick={() => handleSelectCategory(category)}
                 className={cn(
                   "inline-flex min-h-10 items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium transition-[background-color,color,border-color,transform] duration-150 ease-out active:scale-[0.96]",
                   isSelected
@@ -73,7 +94,6 @@ export function ProjectsArchive() {
         </p>
       </div>
 
-      {/* Grid */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {filteredProjects.map((project) => (
           <ProjectCard key={project.id} project={project} />

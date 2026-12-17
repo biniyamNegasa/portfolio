@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ProjectCard } from "@/components/ProjectCard";
-import { achievements, projects, socialLinks } from "@/lib/data";
+import { projects } from "@/lib/projects";
+import { achievements, socialLinks } from "@/lib/site";
 
 export function PortfolioLayout() {
   const featuredProjects = projects.filter((p) => p.featured);
   const leadProject = featuredProjects[0];
   const secondaryFeatured = featuredProjects.slice(1);
+  const hasOddSecondary = secondaryFeatured.length % 2 === 1;
 
   return (
     <main id="main-content" className="mx-auto max-w-5xl px-5 sm:px-8">
-      {/* Intro / First Viewport */}
       <section className="animate-rise pt-12 pb-12 sm:pt-16 sm:pb-16">
         <div className="max-w-[65ch] space-y-5">
           <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-[-0.03em] text-foreground text-balance sm:text-5xl">
@@ -27,7 +28,6 @@ export function PortfolioLayout() {
           </p>
         </div>
 
-        {/* Direct social & contact row */}
         <ul
           aria-label="Social and contact links"
           className="mt-7 flex flex-wrap items-center gap-2.5"
@@ -55,7 +55,6 @@ export function PortfolioLayout() {
         </ul>
       </section>
 
-      {/* Selected Work */}
       <section id="work" className="border-t border-border py-12 sm:py-16">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.02em] text-foreground sm:text-3xl">
@@ -74,14 +73,22 @@ export function PortfolioLayout() {
           {leadProject && <ProjectCard project={leadProject} variant="lead" />}
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {secondaryFeatured.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
+            {secondaryFeatured.map((project, index) => {
+              const isOrphanAtMd =
+                hasOddSecondary && index === secondaryFeatured.length - 1;
+              return (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  variant="grid-3"
+                  className={isOrphanAtMd ? "md:col-span-2 lg:col-span-1" : undefined}
+                />
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Competitive Programming */}
       <section
         id="competitive"
         className="border-t border-border py-12 sm:py-16"
@@ -121,8 +128,13 @@ export function PortfolioLayout() {
                 </div>
 
                 <div className="space-y-1">
-                  <div className="font-mono text-3xl font-semibold tabular-nums tracking-[-0.02em] text-foreground">
-                    {item.stats}
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-mono text-3xl font-semibold tabular-nums tracking-[-0.02em] text-foreground">
+                      {item.stats}
+                    </span>
+                    <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
+                      Rating
+                    </span>
                   </div>
                   <div className="flex items-center justify-between gap-2 text-sm text-muted-foreground">
                     <span>{item.rank}</span>
@@ -130,9 +142,7 @@ export function PortfolioLayout() {
                   </div>
                 </div>
 
-                <span className="sr-only">
-                  Open {item.platform} profile for {item.handle}
-                </span>
+                <span className="sr-only"> (opens in new tab)</span>
               </a>
             </li>
           ))}

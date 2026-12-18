@@ -1,6 +1,6 @@
 export type ProjectCategory =
-  | "Graphics & AI"
   | "Full-Stack"
+  | "AI & Graphics"
   | "Web & Interactive"
   | "CLI & Ruby";
 
@@ -24,26 +24,19 @@ export interface Project {
 
 export const projects: readonly Project[] = [
   {
-    id: "bereha",
-    title: "Bereha",
-    subtitle: "በረሃ",
+    id: "photo-translate",
+    title: "Photo Translate",
     year: "2026",
-    category: "Graphics & AI",
+    category: "AI & Graphics",
     featured: true,
     description:
-      "Drag across living dunes to sweep wind gusts, carve ripples, and shift the sun from golden hour to crescent moonlight. Built on mass-conserving WebGL2 heightfield sand physics with five desert presets, a five-chapter Danakil salt-caravan story mode, autonomous wildlife, and procedural Web Audio wind.",
-    tech: [
-      "Next.js",
-      "TypeScript",
-      "WebGL2 / GLSL",
-      "Three.js",
-      "Web Audio API",
-    ],
-    demo: "https://bereha.biniyamnegasa.com/",
+      "Translate manga, comics, and photos while keeping every non-text pixel bit-for-bit untouched. Chains ONNX speech-bubble detection, quantized manga-ocr and RapidOCR, full-resolution LaMa inpainting, HarfBuzz multi-script typesetting, and an 800% zoomable before-and-after proofing desk in React 19 and FastAPI.",
+    tech: ["Python", "FastAPI", "TypeScript", "React 19", "ONNX", "LaMa"],
+    github: "https://github.com/biniyamNegasa/photo-translate",
     preview: {
-      kind: "image",
-      src: "/bereha.webp",
-      alt: "Bereha WebGL2 desert dunes at golden hour with wind and story controls",
+      kind: "diagram",
+      id: "photo-translate",
+      alt: "Photo Translate pipeline diagram from ONNX detection and OCR through LaMa inpainting to HarfBuzz typesetting",
     },
   },
   {
@@ -72,45 +65,13 @@ export const projects: readonly Project[] = [
     },
   },
   {
-    id: "qusaqus",
-    title: "Qusaqus",
-    subtitle: "ቁሳቁስ",
-    year: "2026",
-    category: "Web & Interactive",
-    featured: true,
-    description:
-      "Hover to take apart a clay jebena, trace a coiled-grass mesob step by step, and read the physics behind nine traditional Ethiopian handmade objects. Bilingual in Amharic and English with custom isometric vector diagrams, material filtering across clay, grass, cotton, wood, and leather, and a searchable craft glossary.",
-    tech: ["Astro", "TypeScript", "CSS", "i18n", "SVG"],
-    demo: "https://qusaqus.biniyamnegasa.com/",
-    preview: {
-      kind: "image",
-      src: "/qusaqus.webp",
-      alt: "Qusaqus bilingual monograph showing the isometric woven Mesob illustration and craft guide",
-    },
-  },
-  {
-    id: "photo-translate",
-    title: "Photo Translate",
-    year: "2026",
-    category: "Graphics & AI",
-    featured: true,
-    description:
-      "Translate manga, comics, and photos while keeping every non-text pixel bit-for-bit untouched. Chains ONNX speech-bubble detection, quantized manga-ocr and RapidOCR, full-resolution LaMa inpainting, HarfBuzz multi-script typesetting, and an 800% zoomable before-and-after proofing desk in React 19 and FastAPI.",
-    tech: ["Python", "FastAPI", "TypeScript", "React 19", "ONNX", "LaMa"],
-    github: "https://github.com/biniyamNegasa/photo-translate",
-    preview: {
-      kind: "diagram",
-      id: "photo-translate",
-      alt: "Photo Translate pipeline diagram from ONNX detection and OCR through LaMa inpainting to HarfBuzz typesetting",
-    },
-  },
-  {
     id: "werewere",
     title: "Werewere",
     year: "2025",
     category: "Full-Stack",
+    featured: true,
     description:
-      "Real-time chat and contact manager with live presence, read receipts, and instant WebSocket delivery. Built on Ruby on Rails, Inertia.js, Action Cable, and PostgreSQL so server-driven architecture feels like a single-page app.",
+      "Real-time chat and contact manager with live presence, read receipts, and instant WebSocket delivery. Built on Ruby on Rails 8, Inertia.js, Action Cable, and PostgreSQL so server-driven architecture feels like a single-page app.",
     tech: [
       "Ruby on Rails",
       "Inertia.js",
@@ -126,6 +87,45 @@ export const projects: readonly Project[] = [
       kind: "image",
       src: "/werewere.png",
       alt: "Werewere real-time chat and contact management interface",
+    },
+  },
+  {
+    id: "bereha",
+    title: "Bereha",
+    subtitle: "በረሃ",
+    year: "2026",
+    category: "AI & Graphics",
+    featured: true,
+    description:
+      "Drag across living dunes to sweep wind gusts, carve ripples, and shift the sun from golden hour to crescent moonlight. Built on mass-conserving WebGL2 heightfield sand physics with five desert presets, a five-chapter Danakil salt-caravan story mode, autonomous wildlife, and procedural Web Audio wind.",
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "WebGL2 / GLSL",
+      "Three.js",
+      "Web Audio API",
+    ],
+    demo: "https://bereha.biniyamnegasa.com/",
+    preview: {
+      kind: "image",
+      src: "/bereha.webp",
+      alt: "Bereha WebGL2 desert dunes at golden hour with wind and story controls",
+    },
+  },
+  {
+    id: "qusaqus",
+    title: "Qusaqus",
+    subtitle: "ቁሳቁስ",
+    year: "2026",
+    category: "Web & Interactive",
+    description:
+      "Hover to take apart a clay jebena, trace a coiled-grass mesob step by step, and read the physics behind nine traditional Ethiopian handmade objects. Bilingual in Amharic and English with custom isometric vector diagrams, material filtering across clay, grass, cotton, wood, and leather, and a searchable craft glossary.",
+    tech: ["Astro", "TypeScript", "CSS", "i18n", "SVG"],
+    demo: "https://qusaqus.biniyamnegasa.com/",
+    preview: {
+      kind: "image",
+      src: "/qusaqus.webp",
+      alt: "Qusaqus bilingual monograph showing the isometric woven Mesob illustration and craft guide",
     },
   },
   {
@@ -166,8 +166,8 @@ export const projects: readonly Project[] = [
     year: "2025",
     category: "Full-Stack",
     description:
-      "Responsive banking dashboard for tracking accounts, credit cards, transactions, and spending breakdowns, backed by typed Redux Toolkit state in Next.js.",
-    tech: ["Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS"],
+      "Responsive banking dashboard built with a seven-developer team at Eskalate for tracking accounts, credit cards, transactions, and spending breakdowns with Next.js, RTK Query, Jest, and Cypress.",
+    tech: ["Next.js", "TypeScript", "RTK Query", "Tailwind CSS", "Jest", "Cypress"],
     github:
       "https://github.com/RealEskalate/a2sv-g5-project-phase-starter-project/tree/astu.web.g2.main/web/ASTU-web-group-2/banking-dashboard",
     preview: {
@@ -211,16 +211,16 @@ export const projects: readonly Project[] = [
 
 export const projectCategories: readonly ("All" | ProjectCategory)[] = [
   "All",
-  "Graphics & AI",
   "Full-Stack",
+  "AI & Graphics",
   "Web & Interactive",
   "CLI & Ruby",
 ];
 
 export function isProjectCategory(value: string): value is ProjectCategory {
   return (
-    value === "Graphics & AI" ||
     value === "Full-Stack" ||
+    value === "AI & Graphics" ||
     value === "Web & Interactive" ||
     value === "CLI & Ruby"
   );

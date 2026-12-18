@@ -6,9 +6,9 @@ import { Atcoder } from "@/components/Atcoder";
 
 export const SITE_URL = "https://biniyamnegasa.com";
 export const SITE_NAME = "Biniyam Negasa";
-export const SITE_TITLE = "Biniyam Negasa — Software Engineer";
+export const SITE_TITLE = "Biniyam Negasa — Software Engineer & Computer Scientist";
 export const SITE_DESCRIPTION =
-  "Software engineer building interactive web systems, WebGL graphics, full-stack applications, and developer tools.";
+  "Full-stack software engineer, web developer, and computer scientist building production web applications, AI tooling, and interactive software.";
 
 export const socialLinks = [
   {

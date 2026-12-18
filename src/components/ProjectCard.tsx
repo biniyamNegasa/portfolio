@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 interface ProjectCardProps {
   project: Project;
   variant?: "lead" | "grid-3" | "default";
+  eager?: boolean;
   className?: string;
 }
 
@@ -33,6 +34,7 @@ function getImageSizes(variant: "lead" | "grid-3" | "default"): string {
 function renderPreview(
   preview: ProjectPreview,
   variant: "lead" | "grid-3" | "default",
+  eager: boolean,
 ) {
   switch (preview.kind) {
     case "image":
@@ -41,7 +43,8 @@ function renderPreview(
           src={preview.src}
           alt={preview.alt}
           fill
-          preload={variant === "lead"}
+          preload={variant === "lead" || eager}
+          loading={variant === "lead" || eager ? "eager" : "lazy"}
           className="object-cover object-top outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-hover:motion-safe:scale-[1.02]"
           sizes={getImageSizes(variant)}
         />
@@ -57,6 +60,7 @@ function renderPreview(
 export function ProjectCard({
   project,
   variant = "default",
+  eager = false,
   className,
 }: ProjectCardProps) {
   const isLead = variant === "lead";
@@ -92,10 +96,10 @@ export function ProjectCard({
             aria-label={primaryLabel}
             className="relative block h-full w-full focus-visible:outline-none focus-visible:after:pointer-events-none focus-visible:after:absolute focus-visible:after:inset-0 focus-visible:after:z-10 focus-visible:after:outline-2 focus-visible:after:outline-ring focus-visible:after:-outline-offset-2"
           >
-            {renderPreview(project.preview, variant)}
+            {renderPreview(project.preview, variant, eager)}
           </a>
         ) : (
-          renderPreview(project.preview, variant)
+          renderPreview(project.preview, variant, eager)
         )}
       </div>
 

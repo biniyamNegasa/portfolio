@@ -17,7 +17,7 @@ export default function OpenGraphImage() {
           height: "100%",
           display: "flex",
           padding: "24px",
-          backgroundColor: "#11100e",
+          backgroundColor: "#0b0d11",
         }}
       >
         <div
@@ -28,10 +28,10 @@ export default function OpenGraphImage() {
             flexDirection: "column",
             justifyContent: "space-between",
             padding: "58px 70px",
-            backgroundColor: "#171512",
-            color: "#ece7dd",
+            backgroundColor: "#101319",
+            color: "#eef2f7",
             fontFamily: "sans-serif",
-            border: "1.5px solid #3c362e",
+            border: "1.5px solid #2b3342",
             borderRadius: "20px",
           }}
         >
@@ -41,7 +41,7 @@ export default function OpenGraphImage() {
               alignItems: "center",
               justifyContent: "space-between",
               fontSize: 22,
-              color: "#ada598",
+              color: "#94a3b8",
               letterSpacing: "0.04em",
             }}
           >
@@ -54,7 +54,7 @@ export default function OpenGraphImage() {
               display: "flex",
               flexDirection: "column",
               gap: 22,
-              maxWidth: 920,
+              maxWidth: 940,
             }}
           >
             <div
@@ -63,19 +63,20 @@ export default function OpenGraphImage() {
                 fontWeight: 700,
                 lineHeight: 1.08,
                 letterSpacing: "-0.03em",
-                color: "#f0ebe1",
+                color: "#f1f5f9",
               }}
             >
-              Interactive web systems, WebGL2 physics, and full-stack tools.
+              Software engineer, web developer, and computer scientist.
             </div>
             <div
               style={{
                 fontSize: 26,
                 lineHeight: 1.4,
-                color: "#b3aa9c",
+                color: "#94a3b8",
               }}
             >
-              TypeScript · React · Next.js · WebGL2 · Ruby on Rails · Python
+              TypeScript · React · Next.js · Python · FastAPI · Ruby on Rails ·
+              PostgreSQL
             </div>
           </div>
 
@@ -84,16 +85,14 @@ export default function OpenGraphImage() {
               display: "flex",
               gap: 16,
               fontSize: 20,
-              color: "#dfb26b",
+              color: "#4ade9e",
             }}
           >
-            <span>Bereha</span>
+            <span>BSc CS (3.88)</span>
             <span>·</span>
-            <span>Seleda</span>
+            <span>2x ICPC / ACPC</span>
             <span>·</span>
-            <span>Qusaqus</span>
-            <span>·</span>
-            <span>Photo Translate</span>
+            <span>1,300+ DSA</span>
           </div>
         </div>
       </div>

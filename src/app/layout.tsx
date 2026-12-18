@@ -80,6 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${bricolage.variable} ${lexend.variable} ${jetbrainsMono.variable} ${notoEthiopic.variable}`}
     >
@@ -87,7 +88,7 @@ export default function RootLayout({
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
-          enableSystem={false}
+          enableSystem
           disableTransitionOnChange
         >
           <a href="#main-content" className="skip-link">

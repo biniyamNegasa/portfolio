@@ -4,6 +4,7 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-frame: var(--frame);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
@@ -26,6 +27,7 @@
   --font-display: var(--font-bricolage), system-ui, sans-serif;
   --font-sans: var(--font-lexend), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-ethiopic: var(--font-noto-ethiopic), serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -37,70 +39,67 @@
   color-scheme: light;
   --radius: 0.75rem;
 
-  /* Mineral Stone & Cobalt — low-glare daylight surface */
-  --background: oklch(0.945 0.007 248);
-  --foreground: oklch(0.19 0.016 258);
-  --surface: oklch(0.916 0.009 248);
-  --surface-hover: oklch(0.89 0.011 248);
-  --card: oklch(0.972 0.004 248);
-  --card-foreground: oklch(0.19 0.016 258);
+  /* Highland Parchment & Fired Terracotta */
+  --frame: oklch(0.895 0.016 80);
+  --background: oklch(0.945 0.014 82);
+  --foreground: oklch(0.18 0.014 60);
+  --surface: oklch(0.905 0.016 80);
+  --surface-hover: oklch(0.875 0.018 78);
+  --card: oklch(0.974 0.009 84);
+  --card-foreground: oklch(0.18 0.014 60);
 
-  --primary: oklch(0.44 0.18 262);
-  --primary-foreground: oklch(0.98 0.004 248);
-  --secondary: oklch(0.91 0.009 248);
-  --secondary-foreground: oklch(0.25 0.016 258);
-  --muted: oklch(0.916 0.009 248);
-  --muted-foreground: oklch(0.43 0.016 256);
+  --primary: oklch(0.46 0.118 45);
+  --primary-foreground: oklch(0.975 0.008 84);
+  --secondary: oklch(0.902 0.015 80);
+  --secondary-foreground: oklch(0.25 0.015 62);
+  --muted: oklch(0.905 0.016 80);
+  --muted-foreground: oklch(0.42 0.016 65);
 
-  --accent: oklch(0.44 0.18 262);
-  --accent-foreground: oklch(0.98 0.004 248);
-  --accent-soft: oklch(0.895 0.032 262);
-  --accent-text: oklch(0.41 0.175 262);
+  --accent: oklch(0.46 0.118 45);
+  --accent-foreground: oklch(0.975 0.008 84);
+  --accent-soft: oklch(0.885 0.036 68);
+  --accent-text: oklch(0.43 0.116 45);
 
-  --border: oklch(0.845 0.011 250);
-  --border-strong: oklch(0.745 0.015 252);
-  --ring: oklch(0.44 0.18 262);
+  --border: oklch(0.835 0.018 76);
+  --border-strong: oklch(0.72 0.022 72);
+  --ring: oklch(0.46 0.118 45);
 }
 
 .dark {
   color-scheme: dark;
 
-  /* Deep Slate-Obsidian & Luminous Cobalt */
-  --background: oklch(0.145 0.012 258);
-  --foreground: oklch(0.95 0.006 250);
-  --surface: oklch(0.195 0.015 258);
-  --surface-hover: oklch(0.23 0.017 258);
-  --card: oklch(0.185 0.015 258);
-  --card-foreground: oklch(0.95 0.006 250);
+  /* Night Dunes — Warm Basalt & Danakil Ochre */
+  --frame: oklch(0.115 0.006 65);
+  --background: oklch(0.155 0.008 65);
+  --foreground: oklch(0.935 0.012 80);
+  --surface: oklch(0.205 0.011 65);
+  --surface-hover: oklch(0.24 0.013 65);
+  --card: oklch(0.19 0.01 65);
+  --card-foreground: oklch(0.935 0.012 80);
 
-  --primary: oklch(0.71 0.14 254);
-  --primary-foreground: oklch(0.145 0.012 258);
-  --secondary: oklch(0.235 0.017 258);
-  --secondary-foreground: oklch(0.92 0.008 250);
-  --muted: oklch(0.22 0.016 258);
-  --muted-foreground: oklch(0.71 0.014 254);
+  --primary: oklch(0.77 0.118 72);
+  --primary-foreground: oklch(0.145 0.01 60);
+  --secondary: oklch(0.23 0.012 65);
+  --secondary-foreground: oklch(0.89 0.012 78);
+  --muted: oklch(0.21 0.011 65);
+  --muted-foreground: oklch(0.725 0.014 75);
 
-  --accent: oklch(0.71 0.14 254);
-  --accent-foreground: oklch(0.145 0.012 258);
-  --accent-soft: oklch(0.26 0.048 258);
-  --accent-text: oklch(0.77 0.118 254);
+  --accent: oklch(0.77 0.118 72);
+  --accent-foreground: oklch(0.145 0.01 60);
+  --accent-soft: oklch(0.265 0.032 72);
+  --accent-text: oklch(0.81 0.112 72);
 
-  --border: oklch(0.285 0.016 258);
-  --border-strong: oklch(0.38 0.02 258);
-  --ring: oklch(0.74 0.135 254);
-}
-
-@media (color-gamut: p3) {
-  .dark {
-    --accent-text: oklch(0.77 0.125 254);
-    --ring: oklch(0.74 0.14 254);
-  }
+  --border: oklch(0.285 0.012 70);
+  --border-strong: oklch(0.4 0.018 70);
+  --ring: oklch(0.79 0.115 72);
 }
 
 @layer base {
   html {
-    scroll-padding-block-start: 5.5rem;
+    scroll-padding-block-start: 5rem;
     accent-color: var(--accent);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -114,7 +113,7 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-frame text-foreground font-sans;
     text-rendering: optimizeLegibility;
   }
 
@@ -153,19 +152,54 @@
   transform: translateY(0);
 }
 
-@keyframes rise-in {
+.studio-link {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms ease-out, color 150ms ease-out;
+}
+
+.studio-link:hover {
+  color: var(--accent-text);
+  text-decoration-color: var(--accent-text);
+}
+
+@keyframes chamber-enter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(10px) scale(0.992);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bar-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .animate-rise {
-    animation: rise-in 320ms cubic-bezier(0.2, 0, 0, 1) both;
+  .animate-chamber {
+    animation: chamber-enter 280ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  .animate-eq-1 {
+    animation: bar-pulse 780ms ease-in-out infinite;
+  }
+
+  .animate-eq-2 {
+    animation: bar-pulse 620ms ease-in-out 140ms infinite;
+  }
+
+  .animate-eq-3 {
+    animation: bar-pulse 860ms ease-in-out 260ms infinite;
   }
 }

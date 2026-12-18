@@ -1,4 +1,5 @@
-import { PortfolioLayout } from "@/components/PortfolioLayout";
+import { StudioExperience } from "@/components/StudioExperience";
+import { projects } from "@/lib/projects";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -25,7 +26,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
-      <PortfolioLayout />
+      <StudioExperience projects={projects} />
     </>
   );
 }

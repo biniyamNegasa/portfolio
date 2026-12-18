@@ -134,7 +134,7 @@ export function ProjectCard({
               {project.subtitle && (
                 <span
                   lang="am"
-                  className="ms-2 font-sans text-base font-normal text-muted-foreground"
+                  className="font-ethiopic ms-2 text-base font-normal text-muted-foreground"
                 >
                   {project.subtitle}
                 </span>

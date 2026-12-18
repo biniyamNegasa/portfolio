@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, JetBrains_Mono, Lexend } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  JetBrains_Mono,
+  Lexend,
+  Noto_Serif_Ethiopic,
+} from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -27,6 +30,13 @@ const lexend = Lexend({
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+const notoEthiopic = Noto_Serif_Ethiopic({
+  subsets: ["ethiopic"],
+  weight: ["400", "600"],
+  variable: "--font-noto-ethiopic",
   display: "swap",
 });
 
@@ -59,7 +69,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "light dark",
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({
@@ -71,21 +81,19 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${bricolage.variable} ${lexend.variable} ${jetbrainsMono.variable}`}
+      className={`${bricolage.variable} ${lexend.variable} ${jetbrainsMono.variable} ${notoEthiopic.variable}`}
     >
-      <body className="antialiased min-h-dvh flex flex-col">
+      <body className="antialiased min-h-dvh">
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="dark"
+          enableSystem={false}
           disableTransitionOnChange
         >
           <a href="#main-content" className="skip-link">
             Skip to main content
           </a>
-          <Navbar />
-          <div className="flex-1">{children}</div>
-          <Footer />
+          {children}
         </ThemeProvider>
         <Analytics />
       </body>

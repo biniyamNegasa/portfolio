@@ -5,13 +5,13 @@ interface PhotoTranslateDiagramProps {
 export function PhotoTranslateDiagram({ alt }: PhotoTranslateDiagramProps) {
   return (
     <div
-      className="relative flex h-full w-full items-center justify-center bg-surface p-5"
+      className="relative flex h-full w-full items-center justify-center bg-surface p-4 sm:p-5"
       role="img"
       aria-label={alt}
     >
       <svg
         viewBox="0 0 420 220"
-        className="h-full w-full max-w-[380px] text-foreground"
+        className="h-full w-full max-w-[540px] text-foreground"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >

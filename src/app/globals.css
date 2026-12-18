@@ -83,11 +83,18 @@
   --accent: oklch(0.71 0.14 254);
   --accent-foreground: oklch(0.145 0.012 258);
   --accent-soft: oklch(0.26 0.048 258);
-  --accent-text: oklch(0.77 0.125 254);
+  --accent-text: oklch(0.77 0.118 254);
 
   --border: oklch(0.285 0.016 258);
   --border-strong: oklch(0.38 0.02 258);
-  --ring: oklch(0.74 0.14 254);
+  --ring: oklch(0.74 0.135 254);
+}
+
+@media (color-gamut: p3) {
+  .dark {
+    --accent-text: oklch(0.77 0.125 254);
+    --ring: oklch(0.74 0.14 254);
+  }
 }
 
 @layer base {
@@ -114,6 +121,10 @@
   ::selection {
     background-color: var(--accent-soft);
     color: var(--foreground);
+  }
+
+  :where(a, button) {
+    -webkit-tap-highlight-color: transparent;
   }
 
   :where(a, button, [tabindex]):focus-visible {

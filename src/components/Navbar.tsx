@@ -24,19 +24,23 @@ export function Navbar() {
           Biniyam Negasa
         </Link>
 
-        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <nav aria-label="Primary">
-            <ul className="flex items-center gap-0.5 sm:gap-2">
+            <ul className="flex items-center gap-1 sm:gap-2">
               {navItems.map((item) => {
                 const isActive =
                   item.href === "/projects" && pathname.startsWith("/projects");
+                const isInPageJump = item.href.startsWith("/#");
                 return (
-                  <li key={item.href}>
+                  <li
+                    key={item.href}
+                    className={isInPageJump ? "hidden sm:block" : undefined}
+                  >
                     <Link
                       href={item.href}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "inline-flex min-h-10 items-center rounded-md px-2 text-xs font-medium transition-[color,background-color] duration-150 sm:px-3 sm:text-sm",
+                        "inline-flex min-h-10 items-center rounded-md px-3 text-sm font-medium transition-[color,background-color] duration-150",
                         isActive
                           ? "bg-accent-soft text-accent-text"
                           : "text-muted-foreground hover:bg-surface hover:text-foreground",
@@ -50,7 +54,7 @@ export function Navbar() {
             </ul>
           </nav>
 
-          <div className="ms-1 border-s border-border ps-1.5 sm:ps-2">
+          <div className="ms-1 border-s border-border ps-2">
             <ModeToggle />
           </div>
         </div>

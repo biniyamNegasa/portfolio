@@ -109,7 +109,7 @@ export function PortfolioLayout() {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full flex-col justify-between gap-6 rounded-xl border border-border bg-card p-6 transition-[border-color,background-color,transform] duration-150 ease-out hover:border-border-strong hover:bg-surface/60 active:scale-[0.98]"
+                className="group flex h-full flex-col justify-between gap-6 rounded-xl border border-border bg-card p-6 transition-[border-color,background-color] duration-150 ease-out hover:border-border-strong hover:bg-surface/60"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">

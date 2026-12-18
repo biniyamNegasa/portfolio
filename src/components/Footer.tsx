@@ -19,7 +19,7 @@ export function Footer() {
                     ? undefined
                     : "noopener noreferrer"
                 }
-                className="inline-flex min-h-9 items-center gap-1.5 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground"
+                className="inline-flex min-h-10 items-center gap-1.5 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground"
               >
                 <link.icon className="size-3.5" aria-hidden="true" />
                 <span>{link.label}</span>
